@@ -1,0 +1,11 @@
+{
+  "name": "sector-governance-template",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {"dev": "node src/server.js"},
+  "dependencies": {
+    "express": "^4.19.2",
+    "helmet": "^7.0.0",
+    "morgan": "^1.10.0"
+  }
+}

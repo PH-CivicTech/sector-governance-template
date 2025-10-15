@@ -1,0 +1,12 @@
+import express from 'express';
+import helmet from 'helmet';
+import morgan from 'morgan';
+const app = express();
+app.use(helmet());
+app.use(express.json());
+app.use(morgan('combined'));
+app.get('/health', (r,s)=>s.json({status:'ok'}));
+app.get('/tickets', (r,s)=>s.json([{id:1,type:'permit',status:'new'}]));
+app.post('/tickets', (r,s)=>s.status(201).json({ok:true}));
+const port = process.env.PORT || 3030;
+app.listen(port, ()=>console.log(`governance template on :${port}`));
